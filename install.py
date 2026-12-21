@@ -14,7 +14,7 @@ from launcher import (BASE,CONFIG,FAV,HIST,HOME,WIN,MAC,ORANGE,MUTED,GREEN,
 SOURCE = Path(__file__).resolve().parent / "launcher.py"
 APP = BASE / "launcher.py"
 SCRIPT = Path(__file__).resolve()
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 
 
 def add_root(roots, path):

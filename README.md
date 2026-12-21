@@ -1,56 +1,39 @@
 <div align="center">
 
-<img src="assets/logo.png" alt="Agent Project Launcher logo" width="112">
+<img src="assets/logo.png" alt="" width="104">
 
 # Agent Project Launcher
 
-**Your projects. Your coding agent. One terminal.**
+**Abre tu agente de programación en la carpeta correcta.**
 
-A lightweight, cross-platform terminal dashboard for launching coding agents in the right project directory.
+Explora tus proyectos, consulta su stack y rama de Git, e inicia una sesión desde la terminal.
 
-[![Latest release](https://img.shields.io/github/v/release/SeBytev3/agent-project-launcher?color=3dc6b8)](https://github.com/SeBytev3/agent-project-launcher/releases/latest)
-[![CI on main](https://github.com/SeBytev3/agent-project-launcher/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/SeBytev3/agent-project-launcher/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush)
+[![Última versión estable](https://img.shields.io/github/v/release/SeBytev3/agent-project-launcher?color=3dc6b8)](https://github.com/SeBytev3/agent-project-launcher/releases/latest)
+[![Pruebas en main](https://github.com/SeBytev3/agent-project-launcher/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/SeBytev3/agent-project-launcher/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush)
 
-[Quick start](#quick-start) · [Agent support](#agent-support) · [Installation prompt](#install-with-an-ai-assistant) · [Español](docs/README.es.md)
+![Python 3.9 o posterior](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)
+![Windows, macOS y Linux](https://img.shields.io/badge/Platforms-Windows%20%7C%20macOS%20%7C%20Linux-24292f)
+![Cero dependencias Python de terceros](https://img.shields.io/badge/Runtime_dependencies-0-2ea44f)
+[![Licencia MIT](https://img.shields.io/badge/License-MIT-3dc6b8)](LICENSE)
+
+[**Descargar ZIP**](https://github.com/SeBytev3/agent-project-launcher/releases/latest) · [Instalación](#instalación) · [Instalar con un agente](#instalar-con-un-agente) · [Agentes](#agentes-compatibles) · [Atajos](#atajos-de-teclado) · [English](docs/README.en.md)
+
+<img src="docs/assets/terminal-preview.png" alt="Vista de la terminal con la lista de proyectos, sus ramas de Git y el panel de detalles">
 
 </div>
 
-## Why?
+## Instalación
 
-Working across multiple repositories shouldn't mean navigating through folders every time you want to start a coding session. Agent Project Launcher discovers projects in the directories **you choose**, displays their technology and Git branch, and starts your preferred agent from the selected workspace.
+Necesitas **Python 3.9+**, una terminal compatible con ANSI y al menos un agente instalado y autenticado por separado. En Windows se recomienda Windows Terminal. Git permite clonar el repositorio y consultar ramas. VS Code y Tk son opcionales.
 
-![Agent Project Launcher terminal interface](docs/assets/terminal-preview.png)
-
-*Rendered from the launcher’s actual terminal output using fictional projects. The interface adapts to your terminal and local configuration.*
-
-## Features
-
-- Explicit multi-directory setup: no built-in personal project folders.
-- Keyboard navigation, instant search, favorites, recent projects and a detail pane.
-- Multiple coding agents, with a customizable command-profile mechanism.
-- Framework detection and Git branch labels.
-- Open in VS Code, the file manager, or a local shell.
-- Optional Laragon / Apache / Nginx virtual host inspection.
-- Local-only launcher data; no account system or launcher telemetry.
-- User-level installation, backups and optional migration from the earlier Claude Projects prototype.
-
-## Quick start
-
-### Requirements
-
-- Python 3.9+ available in your terminal.
-- An ANSI-capable terminal (Windows Terminal recommended on Windows).
-- At least one coding agent installed and authenticated separately.
-- Optional: Git for cloning and branch detection; VS Code for editor shortcuts; Tk for a graphical folder picker.
-
-Clone the repository and enter its directory:
+Descarga y descomprime el ZIP de la [última versión estable](https://github.com/SeBytev3/agent-project-launcher/releases/latest). El archivo `SHA256SUMS.txt` de la publicación permite verificar la descarga. También puedes clonar el repositorio.
 
 ```bash
 git clone https://github.com/SeBytev3/agent-project-launcher.git
 cd agent-project-launcher
 ```
 
-Or download and extract the ZIP from the [latest stable release](https://github.com/SeBytev3/agent-project-launcher/releases/latest). Releases produced by GitHub Actions include `SHA256SUMS.txt` for verifying the ZIP.
+Ejecuta el instalador desde la carpeta del proyecto.
 
 **Windows**
 
@@ -58,26 +41,22 @@ Or download and extract the ZIP from the [latest stable release](https://github.
 py -3 install.py
 ```
 
-**macOS / Linux**
+**macOS y Linux**
 
 ```bash
 python3 install.py
 ```
 
-The installer starts with an empty list for a fresh installation.
+1. Pulsa **A** para escribir una ruta o **G** para abrir el selector gráfico si Tk está disponible.
+2. Elige **Container** para detectar los proyectos de las carpetas hijas directas o **Project** para añadir una carpeta concreta. Pulsa **X** para retirar una ruta o **Enter** para confirmar.
+3. Selecciona un agente y abre el acceso directo en Windows o macOS. En macOS y Linux también puedes ejecutar `~/.local/bin/agent-project-launcher`.
 
-1. Press **A** to type a path or **G** to use the graphical picker if available.
-2. Choose **Container** to discover immediate child directories; choose **Project** to add one exact directory.
-3. Add as many directories as needed. Press **X** to remove one and **Enter** to confirm.
-4. Select your preferred agent from those detected on PATH, or keep Claude Code as the default.
-5. Launch from the desktop shortcut on Windows/macOS or from `~/.local/bin/agent-project-launcher` on Linux/macOS.
+El instalador empieza con una lista vacía en una instalación nueva y funciona con permisos de usuario. Puedes [añadir más carpetas](#añadir-carpetas-después-de-instalar) cuando quieras.
 
-If no graphical picker is available, the installer falls back to entering paths manually. No administrator permissions are required.
+<details>
+<summary>Instalación por línea de comandos</summary>
 
-### Scriptable installation
-
-The same installer accepts explicit repeatable paths, making automation predictable.
-Replace the example paths with directories you own.
+Puedes repetir `--root` y `--project` para añadir varias rutas. Sustituye las rutas de ejemplo por las tuyas.
 
 ```bash
 python3 install.py --root "$HOME/workspace" --project "$HOME/one-project" --agent claude
@@ -87,62 +66,60 @@ python3 install.py --root "$HOME/workspace" --project "$HOME/one-project" --agen
 py -3 install.py --root "$HOME\workspace" --project "$HOME\one-project" --agent codex
 ```
 
-To opt into Laragon integration, append `--laragon "<your Laragon installation path>"`. No project directories are moved or server settings modified.
-
-## Install with an AI assistant
-
-You can paste the ready-to-copy, review-first installation prompt into Claude Code, Codex CLI, or another coding assistant: **[INSTALL_PROMPT.md](INSTALL_PROMPT.md)**.
-
-The prompt asks the assistant to inspect the source, confirm your OS and exact folders, show the command, wait for your approval, install at user level and run tests. It never instructs an agent to bypass permission controls.
-
-<details>
-<summary>Copy installation prompt</summary>
-
-```text
-Install Agent Project Launcher from the public repository https://github.com/SeBytev3/agent-project-launcher or the
-repository already checked out in this directory.
-
-1. Detect my operating system and verify Python 3.9+ and Git are available.
-2. Inspect README.md, install.py and launcher.py before running anything.
-3. Ask me for the exact folders to scan and whether each is a container
-   of projects or an individual project. Ask which installed agent to use.
-   Do not assume, search, or add my private folders automatically.
-4. Show me the exact commands and install destination. Wait for my approval
-   before writing files. Do not change system-wide execution policy, shell
-   configuration, my projects, agent permissions, or credentials.
-5. Run the local installer with explicit repeated --root and/or --project
-   flags and an appropriate --agent value. If I want Laragon, ask for its
-   installation directory and pass --laragon only when approved.
-6. Run the unit tests and execute the installed launcher with --list locally
-   to check discovery. Do not upload the list or paste private paths into
-   a public issue. Show me the launch command and any missing dependencies.
-```
+Si usas Laragon, añade `--laragon "ruta de instalación"`.
 
 </details>
 
-## Agent support
+## Instalar con un agente
 
-| Agent | Executable | New session | Continue | Resume picker | Planning |
-|---|---|---:|---:|---:|---:|
-| [Claude Code](https://code.claude.com/docs/en/cli-reference) | `claude` | ✓ | ✓ | ✓ | ✓ |
-| [Codex CLI](https://developers.openai.com/codex/cli/reference) | `codex` | ✓ | ✓ | ✓ | — |
-| [Antigravity CLI](https://antigravity.google/docs/cheatsheet/) | `agy` | ✓ | ✓ | — | ✓ |
-| Custom command | User-defined | ✓ | Optional | Optional | Optional |
+Abre Claude Code, Codex CLI u otro asistente de programación y pega este prompt. También está disponible [en inglés](INSTALL_PROMPT.md).
 
-These adapters use documented CLI commands; real agent execution requires an installed agent. Press **A** to cycle through executable profiles detected on PATH. The selection is persisted. Unsupported actions show a message and do not run a command.
+```text
+Ayúdame a instalar Agent Project Launcher desde el repositorio público
+https://github.com/SeBytev3/agent-project-launcher o desde la copia local de ese
+repositorio si ya está en el directorio actual.
 
-Desktop applications (including Codex desktop and Antigravity IDE) are **not** claimed to integrate automatically in this release. Their launch/deep-link support differs by platform; a compatible command can be configured as a custom profile if it explicitly accepts the selected workspace. The launcher is not affiliated with the agent providers.
+1. Detecta mi sistema operativo y comprueba que tengo Python 3.9 o posterior y Git.
+2. Revisa README.md, install.py y launcher.py antes de ejecutar el instalador.
+3. Muéstrame los comandos exactos y el destino de instalación. Espera mi
+   aprobación antes de escribir archivos. No cambies la configuración global,
+   mis proyectos, los permisos del agente ni mis credenciales.
+4. Abre el instalador en modo interactivo, sin argumentos, para que yo elija
+   las carpetas y el agente en su guía. No me pidas esas rutas en el chat.
+   Si no puedes abrir una terminal interactiva, dame el comando para ejecutarlo.
+5. Ejecuta las pruebas unitarias y, tras la instalación, verifica el
+   descubrimiento con --list en el lanzador instalado. No publiques los
+   resultados de --list ni rutas privadas. Indícame cómo abrir el lanzador
+   y qué requisitos faltan, si los hay.
+```
 
-### Custom command profiles
+## Añadir carpetas después de instalar
 
-Press **G** to open the local configuration in VS Code, or edit it with your preferred editor. Add entries under `customAgents` and press **R** to reload.
+- **Un proyecto externo.** Pulsa **N** en el lanzador y selecciona la carpeta. Para conservarla entre sesiones, pulsa **F** sobre el proyecto recién añadido. Aparecerá en Favoritos.
+- **Una carpeta permanente, como proyecto o contenedor.** Vuelve a ejecutar el [instalador interactivo](#instalación). La guía carga las carpetas guardadas. Pulsa **A** o **G**, añade la nueva ruta, elige **Project** o **Container** y confirma con **Enter**. Si el lanzador sigue abierto, pulsa **R** para recargar la lista.
+
+## Agentes compatibles
+
+| Agente | Comando | Nueva sesión | Continuar | Elegir sesión | Planificar |
+| --- | --- | :---: | :---: | :---: | :---: |
+| Claude Code | `claude` | ✓ | ✓ | ✓ | ✓ |
+| Codex CLI | `codex` | ✓ | ✓ | ✓ | — |
+| Antigravity CLI | `agy` | ✓ | ✓ | — | ✓ |
+| Personalizado | Configurable | ✓ | Opcional | Opcional | Opcional |
+
+Pulsa **A** para alternar entre los agentes disponibles en `PATH`. El lanzador guarda tu selección y muestra un aviso cuando una acción no está disponible.
+
+<details>
+<summary>Configurar un comando personalizado</summary>
+
+Pulsa **G** para abrir la configuración en VS Code. Añade un perfil a `customAgents` y pulsa **R** para recargar.
 
 ```json
 {
   "customAgents": [
     {
       "id": "my-agent",
-      "name": "My Agent",
+      "name": "Mi agente",
       "command": "my-agent",
       "new": [],
       "continue": ["resume", "--last"]
@@ -151,72 +128,53 @@ Press **G** to open the local configuration in VS Code, or edit it with your pre
 }
 ```
 
-Arguments are arrays. The executable starts with the selected project as its working directory. Only configure commands you trust; this is not a sandbox. Built-in IDs cannot be overridden by custom profiles.
+El comando se ejecuta desde el proyecto seleccionado. Define los argumentos como listas y usa un identificador distinto de los perfiles integrados. Para usar una aplicación de escritorio, su comando debe aceptar explícitamente la carpeta del proyecto.
 
-## Keyboard shortcuts
+</details>
 
-| Key | Action | Key | Action |
-|---|---|---|---|
-| ↑ / ↓ | Navigate | Enter | Launch selected agent |
-| / | Search instantly | A | Switch available agent |
-| Tab | All / favorites / recent | C | Continue |
-| F | Toggle favorite | S | Resume picker |
-| P | Plan | V | Open VS Code |
-| E | File manager | T | Open shell |
-| O | Open configured URL | N | Add external folder |
-| R | Refresh | G | Edit configuration |
-| L | Open configured Laragon | Esc | Clear search / exit |
+## Atajos de teclado
 
-Search matches project name, path, group, and detected stack. The detail pane appears at 96+ columns; a window around 120×30 is recommended.
+| Tecla | Acción | Tecla | Acción |
+| --- | --- | --- | --- |
+| ↑ / ↓ | Navegar | Enter | Iniciar sesión |
+| / | Buscar | A | Cambiar de agente |
+| Tab | Alternar todos, favoritos y recientes | C | Continuar sesión |
+| F | Marcar como favorito | S | Elegir una sesión anterior |
+| P | Planificar | V | Abrir VS Code |
+| E | Abrir el explorador de archivos | T | Abrir una terminal |
+| O | Abrir la URL configurada | N | Añadir una carpeta externa |
+| R | Actualizar la lista | G | Editar la configuración |
+| L | Abrir Laragon | Esc | Limpiar la búsqueda o salir |
 
-## Configuration and privacy
+La búsqueda incluye el nombre, la ruta, el grupo y el stack. El panel de detalles aparece a partir de 96 columnas.
 
-User data lives in `~/.agent-project-launcher/`:
+## Configuración y privacidad
 
-```text
-launcher.py
-config.json
-favorites.json
-history.json
-backup-<timestamp>/
-```
+El lanzador guarda la configuración, los favoritos y el historial localmente en `~/.agent-project-launcher/`. La [configuración de ejemplo](config.example.json) incluye los campos disponibles y una lista de proyectos vacía.
 
-Only the immediate child directories of configured containers are considered. Same-named projects in different locations remain distinct. Paths referring to the same physical directory are deduplicated. The example configuration, [config.example.json](config.example.json), contains no project paths.
+Para integrar Apache o Nginx, añade el motor y el directorio de configuración en `vhostDirs`. El lanzador reconoce directivas habituales y pide confirmación antes de abrir URL con un dominio distinto de `.test`.
 
-For Apache/Nginx integration, configure `vhostDirs` with engine and config directory (e.g. a sites-enabled directory). Laragon can be configured with an explicit installation path. The parser recognizes common root and server-name directives, not all includes, variables, or custom ports. Detected URLs are not evidence of DNS resolution or a running server; non-.test URLs require confirmation.
+- **Actualizar** · Ejecuta el instalador de la nueva versión. Mantiene tus carpetas si conservas la selección y crea un respaldo con fecha. También permite importar una configuración anterior de Claude Projects con tu confirmación.
+- **Desinstalar** · Cierra el lanzador, retira el acceso directo y el comando auxiliar si existen, y borra el directorio de datos después de respaldar las preferencias que quieras conservar.
 
-## Updating and uninstalling
+## Solución de problemas
 
-Run the installer again from a newer checkout. Existing configuration is retained unless you explicitly choose different folders. An existing local Claude Projects installation can be imported, but only after confirmation. The installer creates a timestamped backup of existing launcher files and shortcuts.
+| Problema | Qué comprobar |
+| --- | --- |
+| El agente no aparece | Ejecuta su comando en tu terminal habitual, comprueba `PATH` y pulsa **R**. |
+| No aparecen proyectos | Revisa las rutas y el modo **Container** o **Project** de cada una. |
+| El selector gráfico no se abre | Pulsa **A** y escribe la ruta. |
+| La interfaz se ve estrecha o deformada | Amplía la terminal y usa una fuente compatible con Unicode. |
+| Falta la URL de un proyecto | Comprueba el directorio de hosts virtuales y la configuración del servidor. |
+| El acceso directo no encuentra los agentes | Ejecuta el lanzador desde la terminal donde tengas configurado `PATH`. |
 
-To uninstall, close the launcher, remove its desktop shortcut or `~/.local/bin/agent-project-launcher`, then remove the user directory after backing up any saved preferences. Your projects and agents are not affected.
-
-## Troubleshooting
-
-| Problem | What to check |
-|---|---|
-| Agent not found | Run the agent's version command in your normal terminal; verify PATH, then press R. |
-| No projects | Check configured paths and whether they use container or project mode. |
-| Graphical picker doesn't open | Use A and enter the exact path. Tk/display support is optional. |
-| Narrow or distorted UI | Widen the terminal; use a Unicode-capable font. |
-| URL missing | Verify the configured virtual host directory and actual server configuration. |
-| Shortcut doesn't recognize agents | Run from your interactive shell, where your PATH is configured. |
-
-## Development
+## Desarrollo y publicaciones
 
 ```bash
 python -m unittest -v
 python -m compileall -q launcher.py install.py
 ```
 
-The repository includes a cross-platform CI matrix for Windows, Linux and macOS. Local tests exercise discovery, filtering, agent command mapping and installer behavior without network calls. GUI shortcuts and actual authenticated agent sessions require platform-specific manual validation.
+GitHub Actions prueba Python 3.9 y 3.13 en Windows, macOS y Linux. Un tag anotado `vX.Y.Z` activa la matriz completa y, si pasa, publica el ZIP, su suma SHA-256 y las notas del changelog. Las sesiones con agentes reales y los accesos directos de escritorio requieren comprobaciones manuales por plataforma.
 
-## Releases
-
-Maintainers push an annotated `vX.Y.Z` tag for a commit that has passed CI on `main`. GitHub Actions reruns the full test matrix, verifies the tagged version and publishes the stable release with its ZIP, checksum and changelog notes. See the [release checklist](docs/RELEASE-CHECKLIST.md) for the exact steps.
-
-Released under the [MIT license](LICENSE). See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [CHANGELOG.md](CHANGELOG.md).
-
----
-
-<div align="center">Built for developers who like their terminal and want fewer steps between idea and code.</div>
+[Contribuir](CONTRIBUTING.md) · [Checklist de publicación](docs/RELEASE-CHECKLIST.md) · [Historial de cambios](CHANGELOG.md) · [Seguridad](SECURITY.md) · [Licencia MIT](LICENSE)
