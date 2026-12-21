@@ -1,0 +1,9 @@
+{
+  "name": "Agent Project Launcher",
+  "version": "1.0.0",
+  "roots": [],
+  "defaultAgent": "claude",
+  "customAgents": [],
+  "vhostDirs": [],
+  "excludedFolders": ["node_modules", "vendor", "__pycache__", ".git"]
+}
