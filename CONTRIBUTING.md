@@ -12,4 +12,4 @@ Use synthetic test projects. Never commit personal configuration, credentials, t
 
 ## Publishing a release
 
-Update `VERSION` in `install.py`, the version in `config.example.json` and the dated entry in `CHANGELOG.md`. Once CI passes on `main`, push an annotated `vX.Y.Z` tag for the tested commit. GitHub Actions reruns the matrix and publishes the ZIP and checksum with the matching changelog notes. Follow the [release checklist](docs/RELEASE-CHECKLIST.md) to verify the result.
+Update `VERSION` in `launcher.py`, the version in `config.example.json` and the dated entry in `CHANGELOG.md`. Once CI passes on `main`, push an annotated `vX.Y.Z` tag for the tested commit. GitHub Actions reruns the matrix and publishes the ZIP and checksum with the matching changelog notes. Follow the [release checklist](docs/RELEASE-CHECKLIST.md) to verify the result.

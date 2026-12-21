@@ -2,7 +2,7 @@
 
 ## Prepare and test
 
-- [ ] Set the same `X.Y.Z` version in `install.py` (`VERSION`) and `config.example.json`.
+- [ ] Set the same `X.Y.Z` version in `launcher.py` (`VERSION`, which `install.py` imports) and `config.example.json`.
 - [ ] Add a non-empty `## [X.Y.Z] - YYYY-MM-DD` entry to `CHANGELOG.md` with the release notes.
 - [ ] Review the tracked files and example configuration for credentials, personal or company information, and local paths. `git archive` includes tracked files even if `.gitignore` now matches them.
 - [ ] Review the English and Spanish READMEs and the installation prompt for consistency.
