@@ -5,5 +5,7 @@
   "defaultAgent": "claude",
   "customAgents": [],
   "vhostDirs": [],
+  "checkForUpdates": true,
+  "useTerminalBackground": false,
   "excludedFolders": ["node_modules", "vendor", "__pycache__", ".git"]
 }

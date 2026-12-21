@@ -8,13 +8,12 @@ from datetime import datetime
 from pathlib import Path
 import shlex
 import argparse
-from launcher import (BASE,CONFIG,FAV,HIST,HOME,WIN,MAC,ORANGE,MUTED,GREEN,
-                             paint,enable_vt,read_json,save_json,expand,canonical,choose_folder,available_agents,get_agents)
+from launcher import (VERSION,BASE,CONFIG,FAV,HIST,HOME,WIN,MAC,ACCENT,MUTED,GREEN,
+                             paint,enable_vt,read_json,save_json,expand,canonical,choose_folder,available_agents,get_agents,suggest_mode)
 
 SOURCE = Path(__file__).resolve().parent / "launcher.py"
 APP = BASE / "launcher.py"
 SCRIPT = Path(__file__).resolve()
-VERSION = "1.0.2"
 
 
 def add_root(roots, path):
@@ -27,7 +26,8 @@ def add_root(roots, path):
         return
     print("  [1] Container: discover projects in its immediate children")
     print("  [2] Project: add this folder as one project")
-    mode="project" if input("  Option [1]: ").strip()=="2" else "children"
+    default="2" if suggest_mode(p)=="project" else "1"
+    mode="project" if (input(f"  Option [{default}]: ").strip() or default)=="2" else "children"
     label=input(f"  Group label [{p.name.upper()}]: ").strip() or p.name.upper()
     roots.append({"name":label,"path":str(p),"mode":mode})
 
@@ -35,7 +35,7 @@ def add_root(roots, path):
 def edit_roots(existing):
     roots=[dict(x) for x in existing]
     while True:
-        print("\n"+paint("  >_  PROJECT FOLDERS",ORANGE))
+        print("\n"+paint("  >_  PROJECT FOLDERS",ACCENT))
         print(paint("  Choose the directories Agent Project Launcher should scan.",MUTED))
         for i,x in enumerate(roots,1):
             p=expand(x["path"])
@@ -120,7 +120,7 @@ if __name__=="__main__":
     enable_vt()
     if sys.version_info < (3, 9):
         sys.exit("Python 3.9 or newer is required.")
-    print(paint("\n  >_  AGENT PROJECT LAUNCHER", "1;"+ORANGE))
+    print(paint("\n  >_  AGENT PROJECT LAUNCHER", "1;"+ACCENT))
     print(paint("  Custom installation · Windows / macOS / Linux",MUTED))
     try:
         old=read_json(CONFIG,{})
@@ -131,14 +131,19 @@ if __name__=="__main__":
         parser.add_argument("--project",action="append",default=[],help="Individual project path (repeatable)")
         parser.add_argument("--agent",help="Default agent ID (claude, codex, antigravity or configured custom profile)")
         parser.add_argument("--laragon",help="Optional Laragon installation directory")
+        parser.add_argument("--update",action="store_true",help="Reinstall over an existing installation, keeping its configuration")
         args=parser.parse_args()
+        if args.update and not old.get("roots"):
+            raise ValueError("No existing installation to update. Run the installer without --update.")
         legacy=HOME/".claude-launcher"
         imported=False
-        if not CONFIG.exists() and (legacy/"config.json").is_file() and not (args.root or args.project):
+        if not CONFIG.exists() and (legacy/"config.json").is_file() and not (args.root or args.project or args.update):
             if input("Import settings from the previous Claude Projects installation? [y/N]: ").strip().lower()=="y":
                 old=read_json(legacy/"config.json",{})
                 imported=True
-        if args.root or args.project:
+        if args.update:
+            roots=old["roots"]
+        elif args.root or args.project:
             roots=[]
             for values,mode in ((args.root,"children"),(args.project,"project")):
                 for value in values:
@@ -164,7 +169,7 @@ if __name__=="__main__":
             if not p.is_dir():
                 raise ValueError(f"Laragon directory does not exist: {p}")
             cfg["laragon"]={"path":str(p)}
-        if not (args.root or args.project or args.agent):
+        if not (args.root or args.project or args.agent or args.update):
             detected=available_agents(cfg)
             if detected:
                 print("\n  Available agents:")
@@ -191,7 +196,7 @@ if __name__=="__main__":
                 if (legacy/name).is_file() and not (BASE/name).exists():
                     shutil.copy2(legacy/name,BASE/name)
         save_json(CONFIG,cfg)
-        print(paint("\n  ✓ Installation complete",GREEN))
+        print(paint(f"\n  ✓ {'Updated to' if args.update else 'Installation complete'} v{VERSION}",GREEN))
         print("  Backup:",backup)
         if WIN:
             try:
