@@ -19,7 +19,7 @@ git clone https://github.com/SeBytev3/agent-project-launcher.git
 cd agent-project-launcher
 ```
 
-Licencia [MIT](../LICENSE).
+También puedes descargar y extraer el ZIP de la [última versión estable](https://github.com/SeBytev3/agent-project-launcher/releases/latest). Las versiones publicadas mediante GitHub Actions incluyen `SHA256SUMS.txt` para verificar el ZIP.
 
 Windows:
 ```powershell
@@ -75,3 +75,5 @@ Para desinstalar, cierra el programa y elimina el acceso directo, el comando aux
 Puedes leer los detalles de detección y solución de problemas en el [README principal](../README.md#troubleshooting). Las pruebas automáticas se ejecutan con `python -m unittest -v`. La matriz de CI está preparada para Windows, macOS y Linux; el funcionamiento de cada agente real requiere validación manual.
 
 ¿Quieres contribuir? Consulta [CONTRIBUTING.md](../CONTRIBUTING.md) y no publiques secretos ni rutas personales en las incidencias.
+
+Los mantenedores publican nuevas versiones mediante un tag anotado `vX.Y.Z`. GitHub Actions ejecuta toda la matriz de pruebas y publica el ZIP, su suma SHA-256 y las notas de `CHANGELOG.md`. Consulta el [checklist de publicación](RELEASE-CHECKLIST.md). El proyecto usa la [licencia MIT](../LICENSE).

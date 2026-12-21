@@ -1,6 +1,10 @@
 name: Tests
 on:
   push:
+    branches:
+      - '**'
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
   pull_request:
 permissions:
   contents: read
@@ -25,3 +29,69 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m unittest -v
       - run: python -m compileall -q launcher.py install.py
+
+  release:
+    if: github.event_name == 'push' && github.ref_type == 'tag' && !github.event.deleted
+    needs: test
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    concurrency:
+      group: release-${{ github.ref }}
+      cancel-in-progress: false
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Validate version and extract release notes
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import re
+
+          from install import VERSION
+
+          tag = os.environ["TAG"]
+          number = r"(?:0|[1-9][0-9]*)"
+          if not re.fullmatch(rf"v{number}\.{number}\.{number}", tag):
+              raise SystemExit(f"Invalid stable release tag: {tag}")
+          version = tag[1:]
+          example_version = json.loads(Path("config.example.json").read_text(encoding="utf-8"))["version"]
+          if VERSION != version or example_version != version:
+              raise SystemExit(f"{tag} does not match install.py ({VERSION}) and config.example.json ({example_version})")
+
+          changelog = Path("CHANGELOG.md").read_text(encoding="utf-8")
+          heading = rf"\[{re.escape(version)}\] - [0-9]{{4}}-[0-9]{{2}}-[0-9]{{2}}"
+          entries = re.findall(rf"^##[ \t]+{heading}[ \t]*\n(.*?)(?=^##[ \t]|\Z)",
+                               changelog, flags=re.MULTILINE | re.DOTALL)
+          if len(entries) != 1 or not entries[0].strip():
+              raise SystemExit(f"CHANGELOG.md must contain one non-empty dated entry for {tag}")
+          Path(os.environ["RUNNER_TEMP"], "release-notes.md").write_text(entries[0].strip() + "\n", encoding="utf-8")
+          PY
+      - name: Build ZIP and checksum
+        shell: bash
+        run: |
+          package="AgentProjectLauncher-$TAG.zip"
+          git archive --format=zip --output="$RUNNER_TEMP/$package" HEAD
+          cd "$RUNNER_TEMP"
+          sha256sum -- "$package" > SHA256SUMS.txt
+      - name: Publish stable GitHub release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          release_tags=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[].tag_name')
+          if grep -Fxq -- "$TAG" <<< "$release_tags"; then
+            echo "A release already exists for $TAG. Inspect it before retrying." >&2
+            exit 1
+          fi
+          gh release create "$TAG" \
+            "$RUNNER_TEMP/AgentProjectLauncher-$TAG.zip" "$RUNNER_TEMP/SHA256SUMS.txt" \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --title "$TAG" \
+            --notes-file "$RUNNER_TEMP/release-notes.md" --latest

@@ -14,6 +14,7 @@ from launcher import (BASE,CONFIG,FAV,HIST,HOME,WIN,MAC,ORANGE,MUTED,GREEN,
 SOURCE = Path(__file__).resolve().parent / "launcher.py"
 APP = BASE / "launcher.py"
 SCRIPT = Path(__file__).resolve()
+VERSION = "1.0.1"
 
 
 def add_root(roots, path):
@@ -117,7 +118,7 @@ def unix_command(backup):
 
 if __name__=="__main__":
     enable_vt()
-    if sys.version_info < (3,9):
+    if sys.version_info < (3, 9):
         sys.exit("Python 3.9 or newer is required.")
     print(paint("\n  >_  AGENT PROJECT LAUNCHER", "1;"+ORANGE))
     print(paint("  Custom installation · Windows / macOS / Linux",MUTED))
@@ -151,7 +152,7 @@ if __name__=="__main__":
         if roots is None:
             sys.exit("Installation cancelled. No files changed.")
         cfg=dict(old)
-        cfg.update({"name":"Agent Project Launcher","version":"1.0.0","roots":roots})
+        cfg.update({"name":"Agent Project Launcher","version":VERSION,"roots":roots})
         if args.agent:
             if args.agent not in get_agents(cfg):
                 raise ValueError(f"Unknown agent: {args.agent}")

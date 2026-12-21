@@ -9,6 +9,7 @@ favorites.json
 history.json
 backup-*/
 *.zip
+SHA256SUMS.txt
 .DS_Store
 .idea/
 .vscode/

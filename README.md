@@ -8,11 +8,8 @@
 
 A lightweight, cross-platform terminal dashboard for launching coding agents in the right project directory.
 
-![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)
-![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20macOS%20%7C%20Linux-24292f)
-![Dependencies](https://img.shields.io/badge/Runtime_dependencies-0-2ea44f)
-![Version](https://img.shields.io/badge/Version-v1.0.0-3dc6b8)
-![License: MIT](https://img.shields.io/badge/License-MIT-3dc6b8)
+[![Latest release](https://img.shields.io/github/v/release/SeBytev3/agent-project-launcher?color=3dc6b8)](https://github.com/SeBytev3/agent-project-launcher/releases/latest)
+[![CI on main](https://github.com/SeBytev3/agent-project-launcher/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/SeBytev3/agent-project-launcher/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush)
 
 [Quick start](#quick-start) · [Agent support](#agent-support) · [Installation prompt](#install-with-an-ai-assistant) · [Español](docs/README.es.md)
 
@@ -53,7 +50,7 @@ git clone https://github.com/SeBytev3/agent-project-launcher.git
 cd agent-project-launcher
 ```
 
-Or download the ZIP using the GitHub **Code** button.
+Or download and extract the ZIP from the [latest stable release](https://github.com/SeBytev3/agent-project-launcher/releases/latest). Releases produced by GitHub Actions include `SHA256SUMS.txt` for verifying the ZIP.
 
 **Windows**
 
@@ -213,6 +210,10 @@ python -m compileall -q launcher.py install.py
 ```
 
 The repository includes a cross-platform CI matrix for Windows, Linux and macOS. Local tests exercise discovery, filtering, agent command mapping and installer behavior without network calls. GUI shortcuts and actual authenticated agent sessions require platform-specific manual validation.
+
+## Releases
+
+Maintainers push an annotated `vX.Y.Z` tag for a commit that has passed CI on `main`. GitHub Actions reruns the full test matrix, verifies the tagged version and publishes the stable release with its ZIP, checksum and changelog notes. See the [release checklist](docs/RELEASE-CHECKLIST.md) for the exact steps.
 
 Released under the [MIT license](LICENSE). See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [CHANGELOG.md](CHANGELOG.md).
 
