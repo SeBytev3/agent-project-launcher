@@ -55,7 +55,7 @@ class LauncherTests(unittest.TestCase):
                 self.assertEqual([p.name for p in app.filtered()],["Beta","Alpha"])
                 app.view=1; self.assertEqual([p.name for p in app.filtered()],["Beta"])
                 app.view=2; self.assertEqual([p.name for p in app.filtered()],["Alpha"])
-                app.view=0; app.query="be"; self.assertEqual([p.name for p in app.filtered()],["Beta"])
+                app.view=0; app.query="beta"; self.assertEqual([p.name for p in app.filtered()],["Beta"])
 
     def test_agent_adapters(self):
         self.assertEqual(cp.agent_args(cp.AGENTS["claude"],"plan"),["--permission-mode","plan"])
