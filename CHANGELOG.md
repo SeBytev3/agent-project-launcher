@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [1.1.0] - 2026-12-21
 
 ### Added
 
@@ -64,5 +64,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Optional migration from the earlier local Claude Projects prototype.
 - Unit tests and a Windows/macOS/Linux CI matrix.
 
+[1.1.0]: https://github.com/SeBytev3/agent-project-launcher/compare/v1.0.2...v1.1.0
 [1.0.2]: https://github.com/SeBytev3/agent-project-launcher/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/SeBytev3/agent-project-launcher/compare/v1.0.0...v1.0.1

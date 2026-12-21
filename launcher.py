@@ -22,7 +22,7 @@ import unicodedata
 import webbrowser
 from dataclasses import dataclass, field
 
-VERSION = "1.0.2"
+VERSION = "1.1.0"
 HOME = Path.home()
 BASE = HOME / ".agent-project-launcher"
 CONFIG = BASE / "config.json"
